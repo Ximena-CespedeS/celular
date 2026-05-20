@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechMove · Innovación en Celulares</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+            background: linear-gradient(145deg, #f0f5fe 0%, #e9eef5 100%);
+            color: #1a2634;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1.8rem 1.5rem;
+        }
+
+        /* header con gradiente tech */
+        .hero {
+            background: linear-gradient(135deg, #0b1a2e, #0e2a3b);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.2rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "📱";
+            font-size: 12rem;
+            opacity: 0.05;
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            letter-spacing: -0.5px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #aad0ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .hero h1 span {
+            background: none;
+            color: #ffb347;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 0.8rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* navegación tech */
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin: 1.5rem 0 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            background: #ffffffdd;
+            backdrop-filter: blur(8px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            color: #0f2f3f;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #cbdbe6;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            background: #1e3b4a;
+            color: white;
+            transform: translateY(-3px);
+            border-color: #2f7aa6;
+        }
+
+        /* secciones estilo tarjetas */
+        .section-card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s;
+            border: 1px solid rgba(100, 150, 200, 0.2);
+        }
+
+        .section-card h2 {
+            font-size: 2rem;
+            border-left: 6px solid #2c7cb6;
+            padding-left: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #123e52;
+            font-weight: 700;
+        }
+
+        /* grid de productos */
+        .grid-phones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .phone-card {
+            background: white;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            flex: 1 1 260px;
+            max-width: 290px;
+            box-shadow: 0 15px 25px -12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            border: 1px solid #e2edf7;
+        }
+
+        .phone-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -15px #0a2e40;
+        }
+
+        .img-phone {
+            background: linear-gradient(145deg, #d9e9fa, #c0daf0);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #1c597b;
+        }
+
+        .phone-card h3 {
+            font-size: 1.4rem;
+            padding: 1rem 1rem 0.2rem 1rem;
+            color: #005f8c;
+        }
+
+        .phone-card p {
+            padding: 0 1rem 0.8rem 1rem;
+            color: #2c475c;
+            font-weight: 500;
+        }
+
+        .price {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #e67e22;
+            padding: 0 1rem 1rem 1rem;
+            display: block;
+        }
+
+        .btn-detail {
+            background: #eef3fc;
+            border: none;
+            margin: 0 1rem 1.2rem 1rem;
+            padding: 0.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1c6f9c;
+            cursor: pointer;
+            transition: 0.2s;
+            width: calc(100% - 2rem);
+        }
+
+        .btn-detail:hover {
+            background: #1e6f9c;
+            color: white;
+        }
+
+        /* comparativa especificaciones */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffffcc;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .specs-table th, .specs-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #cde0ed;
+        }
+
+        .specs-table th {
+            background: #1e5a7a;
+            color: white;
+            font-weight: 600;
+        }
+
+        .specs-table tr:hover {
+            background: #e9f2f9;
+        }
+
+        /* lista de tips de compra */
+        .tips-list {
+            background: #eef3fc;
+            border-radius: 1.5rem;
+            padding: 1.2rem 2rem;
+            list-style: none;
+        }
+
+        .tips-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.6rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .tips-list li::before {
+            content: "📱";
+            position: absolute;
+            left: -0.2rem;
+            top: -1px;
+        }
+
+        /* formulario contacto */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 550px;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .contact-form input, .contact-form select, .contact-form textarea {
+            padding: 0.85rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #bdd4e8;
+            background: white;
+            font-size: 1rem;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            border-radius: 1.5rem;
+            resize: vertical;
+        }
+
+        .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+            border-color: #2c7cb6;
+            box-shadow: 0 0 0 3px #c5e2fc;
+        }
+
+        .btn-enviar {
+            background: #116b8f;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.6rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: fit-content;
+        }
+
+        .btn-enviar:hover {
+            background: #0a4b66;
+            transform: scale(0.97);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #0c2a38;
+            color: #bfd9ed;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 650px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-card {
+                padding: 1.4rem;
+            }
+            .specs-table th, .specs-table td {
+                padding: 0.7rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .badge {
+            background: #e67e22;
+            color: white;
+            border-radius: 30px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📱 <span>TechMove</span> · Evolución móvil</h1>
+        <p>Descubre los últimos lanzamientos, compara especificaciones y elige tu próximo smartphone inteligente.</p>
+    </div>
+
+    <div class="nav-links">
+        <a href="#modelos">🔥 Modelos</a>
+        <a href="#comparativa">📊 Comparativa</a>
+        <a href="#consejos">💡 Consejos</a>
+        <a href="#contacto">📞 Contacto</a>
+    </div>
+
+    <!-- SECCIÓN DESTACADA: CATÁLOGO DE CELULARES -->
+    <div id="modelos" class="section-card">
+        <h2>✨ Lo más vendido del momento</h2>
+        <div class="grid-phones">
+            <div class="phone-card">
+                <div class="img-phone">📱⚡</div>
+                <h3>NeoX 15 Ultra</h3>
+                <p>Snapdragon 8 Gen 3, 16GB RAM, cámara 200MP, batería 5500mAh.</p>
+                <span class="price">$1,099 USD</span>
+                <button class="btn-detail" data-model="NeoX 15 Ultra">Ver detalles</button>
+            </div>
+            <div class="phone-card">
+                <div class="img-phone">📱🌀</div>
+                <h3>Stellar S24+</h3>
+                <p>Pantalla Dynamic AMOLED 2x, IA integrada, 256GB, carga ultrarrápida.</p>
+                <span class="price">$899 USD</span>
+                <button class="btn-detail" data-model="Stellar S24+">Ver detalles</button>
+            </div>
+            <div class="phone-card">
+                <div class="img-phone">📱🍃</div>
+                <h3>Aura 60 Pro</h3>
+                <p>Diseño ecológico, 108MP, 120Hz, 5000mAh y Android 14 puro.</p>
+                <span class="price">$699 USD</span>
+                <button class="btn-detail" data-model="Aura 60 Pro">Ver detalles</button>
+            </div>
+            <div class="phone-card">
+                <div class="img-phone">📱💨</div>
+                <h3>Flash Z</h3>
+                <p>Doble cámara, 8GB RAM, pantalla 90Hz, económico y potente.</p>
+                <span class="price">$349 USD</span>
+                <button class="btn-detail" data-model="Flash Z">Ver detalles</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN COMPARATIVA TÉCNICA -->
+    <div id="comparativa" class="section-card">
+        <h2>⚙️ Comparativa de especificaciones</h2>
+        <table class="specs-table">
+            <thead>
+                <tr><th>Modelo</th><th>Procesador</th><th>RAM/ROM</th><th>Batería</th><th>Cámara principal</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>NeoX 15 Ultra</strong></td><td>Snapdragon 8 Gen 3</td><td>16GB / 512GB</td><td>5500 mAh</td><td>200MP + 50MP</td></tr>
+                <tr><td><strong>Stellar S24+</strong></td><td>Exynos 2400 / SD 8 Gen 3</td><td>12GB / 256GB</td><td>4900 mAh</td><td>50MP + 12MP</td></tr>
+                <tr><td><strong>Aura 60 Pro</strong></td><td>Dimensity 9200+</td><td>12GB / 256GB</td><td>5000 mAh</td><td>108MP + 8MP</td></tr>
+                <tr><td><strong>Flash Z</strong></td><td>MediaTek G99</td><td>8GB / 128GB</td><td>5000 mAh</td><td>64MP + 2MP</td></tr>
+            </tbody>
+        </table>
+        <p style="margin-top: 1rem; font-size: 0.85rem;">🔍 *Especificaciones clave de los modelos destacados. Sujeto a disponibilidad regional.*</p>
+    </div>
+
+    <!-- SECCIÓN CONSEJOS PARA COMPRAR CELULAR -->
+    <div id="consejos" class="section-card">
+        <h2>🧠 Guía inteligente para elegir tu próximo móvil</h2>
+        <ul class="tips-list">
+            <li><strong>Define tu presupuesto:</strong> No se trata del más caro, sino del que mejor se adapte a tus necesidades diarias.</li>
+            <li><strong>Procesador y RAM:</strong> Para juegos o multitarea, busca al menos 8GB RAM y chip de gama media-alta.</li>
+            <li><strong>Batería y carga rápida:</strong> Desde 4500mAh es ideal; la carga de 33W o superior es un plus.</li>
+            <li><strong>Actualizaciones de software:</strong> Prefiere marcas con 3 o 4 años de actualizaciones garantizadas.</li>
+            <li><strong>Cámaras versátiles:</strong> Un gran sensor principal + ultra gran angular es suficiente para la mayoría.</li>
+        </ul>
+        <div style="background: #dceaf5; border-radius: 2rem; padding: 1rem; margin-top: 1.2rem; text-align: center;">
+            💡 <strong>Dato TechMove:</strong> Los plegables ya bajan de precio, pero los flagship tradicionales aún dominan en relación calidad-precio.
+        </div>
+    </div>
+
+    <!-- SECCIÓN TRENDING NOTICIAS -->
+    <div class="section-card">
+        <h2>📡 Tendencias del mercado móvil</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;">
+            <div style="background: #f8faff; border-radius: 1.2rem; padding: 1rem; flex:1; min-width: 180px;">
+                <span style="font-size: 1.8rem;">📶</span>
+                <h3 style="font-size:1rem;">5G Avanzado</h3>
+                <p>Redes más estables y menor latencia, nuevos chips con IA integrada.</p>
+            </div>
+            <div style="background: #f8faff; border-radius: 1.2rem; padding: 1rem; flex:1; min-width: 180px;">
+                <span style="font-size: 1.8rem;">🔋</span>
+                <h3 style="font-size:1rem;">Carga 240W</h3>
+                <p>Del 0 al 100% en menos de 10 minutos, la nueva revolución de baterías.</p>
+            </div>
+            <div style="background: #f8faff; border-radius: 1.2rem; padding: 1rem; flex:1; min-width: 180px;">
+                <span style="font-size: 1.8rem;">📸</span>
+                <h3 style="font-size:1rem;">Cámaras periscopio</h3>
+                <p>Zoom óptico de hasta 10x sin pérdida de detalle.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE CONTACTO Y ASESORÍA -->
+    <div id="contacto" class="section-card">
+        <h2>📲 ¿Necesitas asesoría personalizada?</h2>
+        <p style="margin-bottom: 1rem;">Déjanos tus datos y te ayudaremos a elegir el celular perfecto o responderemos dudas técnicas.</p>
+        <form class="contact-form" id="formPhone">
+            <input type="text" id="nombreUser" placeholder="Nombre completo" required>
+            <input type="email" id="emailUser" placeholder="Correo electrónico" required>
+            <select id="interesSelect">
+                <option value="recomendacion">🔍 Quiero una recomendación</option>
+                <option value="comparar">📊 Comparar modelos específicos</option>
+                <option value="oferta">💰 Ofertas y promociones</option>
+            </select>
+            <textarea rows="2" placeholder="Escribe tu consulta o el modelo que te interesa..."></textarea>
+            <button type="button" class="btn-enviar" id="submitContact">Enviar consulta</button>
+        </form>
+        <p id="formFeedbackMsg" style="margin-top: 1rem; font-size: 0.9rem; color: #1f6d93;"></p>
+    </div>
+
+    <footer>
+        📱 TechMove · Pasión por la tecnología móvil | Comparativas, reviews y tendencias actualizadas.<br>
+        © 2025 — Tu próxima innovación está a un clic.
+    </footer>
+</div>
+
+<!-- Script para interacciones y simulación de detalles / formulario -->
+<script>
+    (function() {
+        // Smooth scroll para los enlaces internos
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElem = document.getElementById(targetId);
+                if (targetElem) {
+                    targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Botones "Ver detalles" de tarjetas -> alert informativo y feedback elegante
+        const detailBtns = document.querySelectorAll('.btn-detail');
+        detailBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const modelName = btn.getAttribute('data-model');
+                // Pequeño efecto sin alert intrusivo, usando feedback temporal en la consola y un mensaje flotante sutil
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.textContent = `📱 Más información de ${modelName}: Próximamente ficha técnica completa. ¿Te interesa? Contáctanos.`;
+                feedbackDiv.style.position = 'fixed';
+                feedbackDiv.style.bottom = '20px';
+                feedbackDiv.style.left = '20px';
+                feedbackDiv.style.right = '20px';
+                feedbackDiv.style.maxWidth = '320px';
+                feedbackDiv.style.backgroundColor = '#1a3d51';
+                feedbackDiv.style.color = 'white';
+                feedbackDiv.style.padding = '12px 18px';
+                feedbackDiv.style.borderRadius = '40px';
+                feedbackDiv.style.fontSize = '0.85rem';
+                feedbackDiv.style.zIndex = '1000';
+                feedbackDiv.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+                feedbackDiv.style.backdropFilter = 'blur(8px)';
+                document.body.appendChild(feedbackDiv);
+                setTimeout(() => {
+                    feedbackDiv.style.opacity = '0';
+                    setTimeout(() => feedbackDiv.remove(), 500);
+                }, 2800);
+                console.log(`Detalle solicitado para: ${modelName}`);
+            });
+        });
+
+        // Lógica del formulario de contacto
+        const submitBtn = document.getElementById('submitContact');
+        const nameInput = document.getElementById('nombreUser');
+        const emailInput = document.getElementById('emailUser');
+        const interes = document.getElementById('interesSelect');
+        const msgTextarea = document.querySelector('#formPhone textarea');
+        const feedbackMsg = document.getElementById('formFeedbackMsg');
+
+        if (submitBtn) {
+            submitBtn.addEventListener('click', function() {
+                let isValid = true;
+                if (!nameInput.value.trim()) {
+                    feedbackMsg.innerHTML = '⚠️ Por favor ingresa tu nombre para poder asesorarte.';
+                    feedbackMsg.style.color = '#c0392b';
+                    isValid = false;
+                    setTimeout(() => { if(feedbackMsg) feedbackMsg.innerHTML = ''; }, 3000);
+                    return;
+                }
+                const emailVal = emailInput.value.trim();
+                if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
+                    feedbackMsg.innerHTML = '📧 Correo electrónico no válido. Ejemplo: nombre@dominio.com';
+                    feedbackMsg.style.color = '#c0392b';
+                    isValid = false;
+                    setTimeout(() => { if(feedbackMsg) feedbackMsg.innerHTML = ''; }, 3000);
+                    return;
+                }
+                if (isValid) {
+                    const interesValue = interes.options[interes.selectedIndex]?.text || '';
+                    feedbackMsg.innerHTML = `✨ ¡Gracias ${nameInput.value}! Hemos recibido tu consulta sobre "${interesValue}". En breve un asesor TechMove te contactará. 📱`;
+                    feedbackMsg.style.color = '#117a65';
+                    // reset campos
+                    nameInput.value = '';
+                    emailInput.value = '';
+                    interes.selectedIndex = 0;
+                    if(msgTextarea) msgTextarea.value = '';
+                    setTimeout(() => {
+                        if(feedbackMsg) feedbackMsg.innerHTML = '';
+                    }, 5000);
+                }
+            });
+        }
+
+        // Efecto hover extra en las filas de la tabla (opcional)
+        const rows = document.querySelectorAll('.specs-table tbody tr');
+        rows.forEach(row => {
+            row.addEventListener('click', () => {
+                const modelText = row.cells[0]?.innerText || 'modelo';
+                console.log(`🔍 Más información de ${modelText} solicitada`);
+            });
+        });
+    })();
+</script>
+</body>
+</html>
